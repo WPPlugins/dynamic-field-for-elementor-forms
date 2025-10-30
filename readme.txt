@@ -3,7 +3,7 @@ Contributors: addonsorg
 Tags: elementor, forms, dynamic field, custom field, user input
 Requires at least: 5.0
 Tested up to: 6.8
-Stable tag: 2.0.0
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Pull data from URL Query Parameter, posts, users, terms, Database, CSV, or custo
 Dynamic Field for Elementor Forms extends the default Elementor Forms widget by allowing you to add fields that display dynamic data.  
 Instead of only static inputs, you can populate fields with values from posts, taxonomies, users, or even custom queries.
 
-**DEMO**: <https://demo.add-ons.org/demo-dynamic-field/?key=wordpress.org>
+**DEMO**: <https://demo.add-ons.org/demo-dynamic-field/?key=wordpress.org&checkbox=Check1|Check2|checkURL&radio=Radio%202>
 **Document**: <https://add-ons.org/document-dynamic-field-for-elementor-forms/>
 **Download Pro Version**: <https://add-ons.org/plugin/dynamic-field-for-elementor-forms/>
 
@@ -92,6 +92,8 @@ Perfect for large or frequently updated datasets.
 1. Add a Dynamic Field to Elementor form.  
 
 == Changelog ==
+= 2.0.2 =  
+- Fixed: Default value select
 
 = 1.0.0 =  
 * Initial release.

@@ -74,12 +74,61 @@ class Yeekit_EL_DY_Action
                 'inner_tab'    => 'form_fields_advanced_tab',
                 'tabs_wrapper' => 'form_fields_tabs',
             ],
+            'yeekit_dynamic_array_type' => [
+                'name'      => 'yeekit_dynamic_array_type',
+                'label'     => __('Dynamic type', 'dynamic-field-for-elementor-forms'),
+                'type'      => \Elementor\Controls_Manager::SELECT,
+                'options'   => [
+                    "disabled" => "Disabled",
+                    "default"=>"Default Value",
+                    "options" =>"Options"
+                ],
+                'default' => "disabled",
+                'condition' => [
+                    'field_type'             => $allowed_types_array,
+                ],
+                'inner_tab'    => 'form_fields_advanced_tab',
+                'tabs_wrapper' => 'form_fields_tabs',
+            ],
+            'yeekit_dynamic_source_value' => [
+                'name'    => 'yeekit_dynamic_source_value',
+                'label'   => __('Dynamic Source', 'dynamic-field-for-elementor-forms'),
+                'type'    => "yeekit_select_dynamic",
+                'options' => [
+                    'query_var' => __('URL Parameter', 'dynamic-field-for-elementor-forms'),
+                    'user_meta' => __('User Meta', 'dynamic-field-for-elementor-forms'),
+                    'post_meta' => __('Post Meta', 'dynamic-field-for-elementor-forms'),
+                    'option'    => __('Option', 'dynamic-field-for-elementor-forms'),
+                    'time'    => __('Current Date/Time', 'dynamic-field-for-elementor-forms'),
+                ],
+                'options_pro' => array(
+                    'cookie'    => __('Cookie (Pro)', 'dynamic-field-for-elementor-forms'),
+                    'shortcode'    => __('Shortcode (Pro)', 'dynamic-field-for-elementor-forms'),
+                ),
+                'default'      => 'query_var',
+                'inner_tab'    => 'form_fields_advanced_tab',
+                'tabs_wrapper' => 'form_fields_tabs',
+                'condition'    => [
+                    'field_type' => $allowed_types_array,
+                    'yeekit_dynamic_array_type' => 'default',
+                ],
+            ],
+            'yeekit_dynamic_array_value_key' => [
+                'name'      => 'yeekit_dynamic_array_value_key',
+                'label'     => __('Dynamic Key', 'dynamic-field-for-elementor-forms'),
+                'type'      => \Elementor\Controls_Manager::TEXT,
+                'condition' => [
+                    'yeekit_dynamic_array_type' => 'default',
+                    'field_type'                  => $allowed_types_array,
+                ],
+                'inner_tab'    => 'form_fields_advanced_tab',
+                'tabs_wrapper' => 'form_fields_tabs',
+            ],
             'yeekit_dynamic_array_source' => [
                 'name'    => 'yeekit_dynamic_array_source',
                 'label'   => __('Dynamic Source', 'dynamic-field-for-elementor-forms'),
                 'type'    => "yeekit_select_dynamic",
                 'options' => [
-                    ''          => __('Default', 'dynamic-field-for-elementor-forms'),
                     'query_var' => __('URL Parameter', 'dynamic-field-for-elementor-forms'),
                     'taxonomy'  => __('Taxonomy', 'dynamic-field-for-elementor-forms'),
                     'post_type' => __('Post Type', 'dynamic-field-for-elementor-forms'),
@@ -91,11 +140,12 @@ class Yeekit_EL_DY_Action
                     'csv'       => __('.CSV (Pro)', 'dynamic-field-for-elementor-forms'),
                     'database'  => __('Database (Pro)', 'dynamic-field-for-elementor-forms'),
                 ),
-                'default'      => '',
+                'default'      => 'query_var',
                 'inner_tab'    => 'form_fields_advanced_tab',
                 'tabs_wrapper' => 'form_fields_tabs',
                 'condition'    => [
                     'field_type' => $allowed_types_array,
+                    'yeekit_dynamic_array_type' => 'options'
                 ],
             ],
             'yeekit_dynamic_array_key' => [
@@ -104,6 +154,7 @@ class Yeekit_EL_DY_Action
                 'type'      => \Elementor\Controls_Manager::TEXT,
                 'condition' => [
                     'yeekit_dynamic_array_source' => ['query_var', 'cookie'],
+                    'yeekit_dynamic_array_type' => 'options',
                     'field_type'                  => $allowed_types_array,
                 ],
                 'inner_tab'    => 'form_fields_advanced_tab',
@@ -118,6 +169,7 @@ class Yeekit_EL_DY_Action
                 'condition' => [
                     'yeekit_dynamic_array_source!' => '',
                     'yeekit_dynamic_array_source'  => 'post_type',
+                    'yeekit_dynamic_array_type' => 'options',
                     'field_type'                   => $allowed_types_array,
                 ],
                 'inner_tab'    => 'form_fields_advanced_tab',
@@ -132,6 +184,7 @@ class Yeekit_EL_DY_Action
                 'condition' => [
                     'yeekit_dynamic_array_source!' => '',
                     'yeekit_dynamic_array_source'  => 'taxonomy',
+                    'yeekit_dynamic_array_type' => 'options',
                     'field_type'                   => $allowed_types_array,
                 ],
                 'inner_tab'    => 'form_fields_advanced_tab',
@@ -143,6 +196,7 @@ class Yeekit_EL_DY_Action
                 'type'      => \Elementor\Controls_Manager::TEXT,
                 'condition' => [
                     'yeekit_dynamic_array_source' => 'csv',
+                    'yeekit_dynamic_array_type' => 'options',
                     'field_type'                  => $allowed_types_array,
                 ],
                 'inner_tab'    => 'form_fields_advanced_tab',
@@ -155,6 +209,7 @@ class Yeekit_EL_DY_Action
                 'placeholder' => __('e.g. wp_posts', 'dynamic-field-for-elementor-forms'),
                 'condition'   => [
                     'yeekit_dynamic_array_source' => 'database',
+                    'yeekit_dynamic_array_type' => 'options',
                     'field_type'                  => $allowed_types_array,
                 ],
                 'inner_tab'    => 'form_fields_advanced_tab',
@@ -167,6 +222,7 @@ class Yeekit_EL_DY_Action
                 'placeholder' => __('e.g. post_title', 'dynamic-field-for-elementor-forms'),
                 'condition'   => [
                     'yeekit_dynamic_array_source' => 'database',
+                    'yeekit_dynamic_array_type' => 'options',
                     'field_type'                  => $allowed_types_array,
                 ],
                 'inner_tab'    => 'form_fields_advanced_tab',
@@ -178,6 +234,7 @@ class Yeekit_EL_DY_Action
     }
     function get_dynamic_value($source, $key, $array = false)
     {
+        
         $value = '';
         switch ($source) {
             case 'query_var':
@@ -310,28 +367,37 @@ class Yeekit_EL_DY_Action
                 $item['field_value'] = $value;  // default hiển thị
             }
         } elseif (in_array($item["field_type"], $allowed_types_array)) {
-            $key = $item['yeekit_dynamic_array_key'];
-            switch ($item['yeekit_dynamic_array_source']) {
-                case "post_type":
-                    $key = $item['yeekit_dynamic_array_post_type_key'];
-                    break;
-                case "taxonomy":
-                    $key = $item['yeekit_dynamic_array_taxonomy_key'];
-                    break;
-                case "csv":
-                    $key = isset($item['yeekit_dynamic_array_csv_key']) ? $item['yeekit_dynamic_array_csv_key'] : '';
-                    break;
-                case "database":
-                    $key = [
-                        'table'  => isset($item['yeekit_dynamic_array_db_table']) ? $item['yeekit_dynamic_array_db_table'] : '',
-                        'column' => isset($item['yeekit_dynamic_array_db_column']) ? $item['yeekit_dynamic_array_db_column'] : '',
-                    ];
-                    break;
+            if($item['yeekit_dynamic_array_type'] == "options") {
+                $key = $item['yeekit_dynamic_array_key'];
+                switch ($item['yeekit_dynamic_array_source']) {
+                    case "post_type":
+                        $key = $item['yeekit_dynamic_array_post_type_key'];
+                        break;
+                    case "taxonomy":
+                        $key = $item['yeekit_dynamic_array_taxonomy_key'];
+                        break;
+                    case "csv":
+                        $key = isset($item['yeekit_dynamic_array_csv_key']) ? $item['yeekit_dynamic_array_csv_key'] : '';
+                        break;
+                    case "database":
+                        $key = [
+                            'table'  => isset($item['yeekit_dynamic_array_db_table']) ? $item['yeekit_dynamic_array_db_table'] : '',
+                            'column' => isset($item['yeekit_dynamic_array_db_column']) ? $item['yeekit_dynamic_array_db_column'] : '',
+                        ];
+                        break;
+                }
+                $value = $this->get_dynamic_value($item['yeekit_dynamic_array_source'], $key, true);
+                if ($value != "") {
+                    $item['field_options'] = $value;
+                }
+            }else if($item['yeekit_dynamic_array_type'] == "default"){
+                $key = $item['yeekit_dynamic_array_value_key'];
+                $value = $this->get_dynamic_value($item['yeekit_dynamic_source_value'], $key);
+                if ($value !== '') {
+                    $item['field_value'] = $value;  
+                }        
             }
-            $value = $this->get_dynamic_value($item['yeekit_dynamic_array_source'], $key, true);
-            if ($value != "") {
-                $item['field_options'] = $value;
-            }
+            
         }
         return $item;
     }
