@@ -1,34 +1,40 @@
-=== Dynamic Field for Elementor Forms ===
+=== Dynamic Field for Elementor Forms - Populate Anything ===
 Contributors: addonsorg
 Tags: elementor, forms, dynamic field, custom field, user input
 Requires at least: 5.0
-Tested up to: 6.8
-Stable tag: 2.0.2
+Tested up to: 6.9
+Stable tag: 2.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Pull data from URL Query Parameter, posts, users, terms, Database, CSV, or custom sources and display them directly inside your forms.
 
 == Description ==
+[youtube https://www.youtube.com/watch?v=zYl0wx4Sg2Q]
 
 Dynamic Field for Elementor Forms extends the default Elementor Forms widget by allowing you to add fields that display dynamic data.  
 Instead of only static inputs, you can populate fields with values from posts, taxonomies, users, or even custom queries.
 
 **DEMO**: <https://demo.add-ons.org/demo-dynamic-field/?key=wordpress.org&checkbox=Check1|Check2|checkURL&radio=Radio%202>
 **Document**: <https://add-ons.org/document-dynamic-field-for-elementor-forms/>
-**Download Pro Version**: <https://add-ons.org/plugin/dynamic-field-for-elementor-forms/>
+**Pro Version**: <https://add-ons.org/plugin/dynamic-field-for-elementor-forms/>
+
+== Dynamic Options for Select, Radio, Checkbox ==
+
+[youtube https://www.youtube.com/watch?v=0TuhqE4RIGw]
+
+== Features ==
+- Support all fields type. 
+- Dynamic Options of Select, Checkbox, Radio type. 
+- Populate form fields from posts, taxonomies, users, or custom values.  
+- Database, .CSV external data sources. 
+- Option to filter and conditionally display dynamic values.  
+- Developer-friendly with hooks/filters for custom sources.  
 
 == Perfect for ==
 - Populating select, radio, or checkbox options with data from WordPress.  
 - Auto-filling hidden fields with user or post information.  
 - Advanced forms that adapt to site content.  
-
-== Features ==
-- Support all fields type. 
-- Populate form fields from posts, taxonomies, users, or custom values.  
-- Database, .CSV external data sources. 
-- Option to filter and conditionally display dynamic values.  
-- Developer-friendly with hooks/filters for custom sources.  
 
 === URL Query Parameter ===
 Automatically get values from the URL query string (e.g. `?product_id=15`).  
@@ -92,6 +98,9 @@ Perfect for large or frequently updated datasets.
 1. Add a Dynamic Field to Elementor form.  
 
 == Changelog ==
+= 2.0.3 =  
+- Added: Order by Title of post type
+
 = 2.0.2 =  
 - Fixed: Default value select
 

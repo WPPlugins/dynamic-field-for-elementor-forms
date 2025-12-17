@@ -80,8 +80,8 @@ class Yeekit_EL_DY_Action
                 'type'      => \Elementor\Controls_Manager::SELECT,
                 'options'   => [
                     "disabled" => "Disabled",
-                    "default"=>"Default Value",
-                    "options" =>"Options"
+                    "default" => "Default Value",
+                    "options" => "Options"
                 ],
                 'default' => "disabled",
                 'condition' => [
@@ -175,6 +175,20 @@ class Yeekit_EL_DY_Action
                 'inner_tab'    => 'form_fields_advanced_tab',
                 'tabs_wrapper' => 'form_fields_tabs',
             ],
+            'yeekit_dynamic_array_post_type_oderby' => [
+                'name'      => 'yeekit_dynamic_array_post_type_oderby',
+                'label'     => __('Order By Title', 'dynamic-field-for-elementor-forms'),
+                'type'      => \Elementor\Controls_Manager::SWITCHER,
+                'default'   => 'no',
+                'condition' => [
+                    'yeekit_dynamic_array_source!' => '',
+                    'yeekit_dynamic_array_source'  => 'post_type',
+                    'yeekit_dynamic_array_type' => 'options',
+                    'field_type'                   => $allowed_types_array,
+                ],
+                'inner_tab'    => 'form_fields_advanced_tab',
+                'tabs_wrapper' => 'form_fields_tabs',
+            ],
             'yeekit_dynamic_array_taxonomy_key' => [
                 'name'      => 'yeekit_dynamic_array_taxonomy_key',
                 'label'     => __('Taxonomy', 'dynamic-field-for-elementor-forms'),
@@ -232,9 +246,9 @@ class Yeekit_EL_DY_Action
         $control_data['fields'] = $this->inject_field_controls($control_data['fields'], $field_controls);
         $widget->update_control('form_fields', $control_data);
     }
-    function get_dynamic_value($source, $key, $array = false)
+    function get_dynamic_value($source, $key, $array = false, $settings = [])
     {
-        
+
         $value = '';
         switch ($source) {
             case 'query_var':
@@ -298,11 +312,21 @@ class Yeekit_EL_DY_Action
                 break;
             case 'post_type':
                 if (! empty($key)) {
-                    $posts = get_posts([
-                        'post_type'      => $key,
-                        'posts_per_page' => -1,
-                        'post_status'    => 'publish',
-                    ]);
+                    if (isset($settings['yeekit_dynamic_array_post_type_oderby']) && $settings['yeekit_dynamic_array_post_type_oderby'] == 'yes') {
+                        $posts = get_posts([
+                            'post_type'      => $key,
+                            'posts_per_page' => -1,
+                            'post_status'    => 'publish',
+                            'orderby'        => 'title',
+                            'order'          => 'ASC',
+                        ]);
+                    } else {
+                        $posts = get_posts([
+                            'post_type'      => $key,
+                            'posts_per_page' => -1,
+                            'post_status'    => 'publish',
+                        ]);
+                    }
                     if ($posts) {
                         $value = wp_list_pluck($posts, 'post_title');
                         if ($array) {
@@ -367,7 +391,7 @@ class Yeekit_EL_DY_Action
                 $item['field_value'] = $value;  // default hiển thị
             }
         } elseif (in_array($item["field_type"], $allowed_types_array)) {
-            if($item['yeekit_dynamic_array_type'] == "options") {
+            if ($item['yeekit_dynamic_array_type'] == "options") {
                 $key = $item['yeekit_dynamic_array_key'];
                 switch ($item['yeekit_dynamic_array_source']) {
                     case "post_type":
@@ -386,18 +410,17 @@ class Yeekit_EL_DY_Action
                         ];
                         break;
                 }
-                $value = $this->get_dynamic_value($item['yeekit_dynamic_array_source'], $key, true);
+                $value = $this->get_dynamic_value($item['yeekit_dynamic_array_source'], $key, true, $item);
                 if ($value != "") {
                     $item['field_options'] = $value;
                 }
-            }else if($item['yeekit_dynamic_array_type'] == "default"){
+            } else if ($item['yeekit_dynamic_array_type'] == "default") {
                 $key = $item['yeekit_dynamic_array_value_key'];
                 $value = $this->get_dynamic_value($item['yeekit_dynamic_source_value'], $key);
                 if ($value !== '') {
-                    $item['field_value'] = $value;  
-                }        
+                    $item['field_value'] = $value;
+                }
             }
-            
         }
         return $item;
     }
