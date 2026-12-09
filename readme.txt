@@ -2,87 +2,49 @@
 Contributors: addonsorg
 Tags: elementor, forms, dynamic field, custom field, user input
 Requires at least: 5.0
-Tested up to: 6.9
-Stable tag: 2.0.3
+Tested up to: 7.2
+Stable tag: 2.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Pull data from URL Query Parameter, posts, users, terms, Database, CSV, or custom sources and display them directly inside your forms.
 
 == Description ==
-[youtube https://www.youtube.com/watch?v=zYl0wx4Sg2Q]
 
-Dynamic Field for Elementor Forms extends the default Elementor Forms widget by allowing you to add fields that display dynamic data.  
-Instead of only static inputs, you can populate fields with values from posts, taxonomies, users, or even custom queries.
+[youtube https://www.youtube.com/watch?v=zYl0wx4Sg2Q]
 
 **DEMO**: <https://demo.add-ons.org/demo-dynamic-field/?key=wordpress.org&checkbox=Check1|Check2|checkURL&radio=Radio%202>
 **Document**: <https://add-ons.org/document-dynamic-field-for-elementor-forms/>
 **Pro Version**: <https://add-ons.org/plugin/dynamic-field-for-elementor-forms/>
 
+**Dynamic Field for Elementor Forms - Populate Anything** supercharges your native Elementor Forms by automatically pulling live, dynamic data directly into your form fields! Stop manually typing out dozens of radio buttons or select dropdown options.
+
+Whether you need to auto-populate a "Select Product" dropdown with your WooCommerce products, instantly grab the logged-in User's Email, pull parameters straight from the URL string (`?ref=affiliate_id`), or sync with an external database or CSV, this add-on makes it effortless.
+
+It works globally and integrates seamlessly with Elementor's native Input, Select, Checkbox, Radio, and Hidden fields. Save time, reduce data entry errors, and build powerful, intelligent workflows.
+
 == Dynamic Options for Select, Radio, Checkbox ==
 
 [youtube https://www.youtube.com/watch?v=0TuhqE4RIGw]
 
-== Features ==
-- Support all fields type. 
-- Dynamic Options of Select, Checkbox, Radio type. 
-- Populate form fields from posts, taxonomies, users, or custom values.  
-- Database, .CSV external data sources. 
-- Option to filter and conditionally display dynamic values.  
-- Developer-friendly with hooks/filters for custom sources.  
+== Features & Data Sources ==
+* **Works with All Field Types:** Perfectly overrides native Text, Email, Url, Password, Hidden, Search, Select, Radio, and Checkboxes fields without writing any custom code.
+* **URL Query Parameters:** Grab values from the URL query string (e.g. `?product_id=15`) to prefill inputs or dynamically filter fields automatically. Ideal for affiliate tracking or linked smart forms.
+* **WordPress Posts & Custom Post Types:** Dynamically generate a dropdown or radio list of any post type (Posts, Pages, WooCommerce Products or CPTs). Choose to display the Title, Slug, ID, or Custom Field Meta Values.
+* **WordPress Users:** Load a real-time list of registered users. Display their Username, Display Name, Email, or pull specific custom User Meta straight from the database.
+* **Taxonomy Terms:** Automatically populate field options pulling from Categories, Tags, or WooCommerce Product Categories. Filter intelligently and show term Name, Slug, or ID.
+* **WordPress Options:** Grab direct system values from the `wp_options` table to load site-wide settings or dynamic theme data.
+* **Current Date / Time:** Automatically insert timestamps into hidden fields when a form is loaded. Fully supports custom PHP date/time formats (`Y-m-d H:i:s`).
 
-== Perfect for ==
-- Populating select, radio, or checkbox options with data from WordPress.  
-- Auto-filling hidden fields with user or post information.  
-- Advanced forms that adapt to site content.  
+== PRO Data Sources ==
+* **Database Table (Pro):** Fetch data straight from custom or external database tables (e.g., your own custom CRM table like `wp_custom_leads`). Specify the exact Table Name and Column easily.
+* **.CSV Files (Pro):** Automatically import thousands of drop-down options direct from a `.csv` file uploaded via your Media Library or linked via an external URL. Incredible for huge, frequently updated datasets.
+* **Shortcodes (Pro):** Run any WordPress shortcode (e.g., `[my_custom_stock]`) and inject its dynamic output straight into your field. Can be used for powerful cross-plugin integrations.
 
-=== URL Query Parameter ===
-Automatically get values from the URL query string (e.g. `?product_id=15`).  
-Set the query key (`product_id`, `ref`, etc.) and use that value to prefill or filter another field.  
-Ideal for pre-filled or linked forms.
+== Why Choose Populate Anything? ==
+If you want to build advanced, auto-adapting forms that feel personalized to your users, this is the tool. It dramatically saves administrative time—if you add a new "Service" Post to your website, your Elementor Form dropdown will update automatically. No more manual form editing!
 
-=== Posts ===
-Pull data from any post type (e.g. posts, pages, products, custom post types).  
-Select which post type to load, and choose to display Title, Slug, ID, or Custom Field (meta value).  
-Useful for dropdowns like “Select Product” or “Select Blog Post”.
 
-=== Users ===
-Load a list of registered WordPress users.  
-Display their Username, Display Name, Email, or any custom meta key.  
-Ideal for forms where users can assign or select another user.
-
-=== Terms ===
-Retrieve taxonomy terms (categories, tags, or any custom taxonomy).  
-Filter by taxonomy and show term name, slug, or ID.  
-Perfect for dynamic category selection.
-
-=== Options ===
-Get values from the WordPress Options Table (`wp_options`).  
-Use it to load site-wide settings, theme options, or plugin values.  
-Example: display a list of custom settings or dropdown values stored in options.
-
-=== Current Time ===
-Automatically insert the current date and/or time into the field.  
-Supports PHP date formats (e.g. `Y-m-d H:i:s`).  
-Useful for hidden fields that log when a form is submitted.
-
-=== Shortcode ===
-Run a WordPress shortcode and use its output as the dynamic value.  
-Any valid shortcode that returns a list or string can be used.  
-Example: `[my_custom_list]` → will populate your field automatically.  
-(Available in Pro)
-
-=== Database ===
-Fetch data directly from a custom database table.  
-Specify Table Name, Column Name, and optional WHERE condition.  
-Great for integrating with custom systems or CRMs.  
-(Available in Pro)
-
-=== CSV ===
-Import options from a `.csv` file — either uploaded via Media Library or by URL path.  
-Each line becomes one option (value/label pair if formatted properly).  
-Perfect for large or frequently updated datasets.  
-(Available in Pro)
 
 == Installation ==
 

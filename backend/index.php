@@ -248,12 +248,11 @@ class Yeekit_EL_DY_Action
     }
     function get_dynamic_value($source, $key, $array = false, $settings = [])
     {
-
         $value = '';
         switch ($source) {
             case 'query_var':
-                if (! empty($_GET[$key])) {
-                    $value = sanitize_text_field(wp_unslash($_GET[$key]));
+                if (! empty($_GET[$key])) { //phpcs:ignore WordPress.Security.NonceVerification.Recommended
+                    $value = sanitize_text_field(wp_unslash($_GET[$key])); //phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Recommended
                     if ($array) {
                         $value = str_replace('|', "\n", $value);
                     }
@@ -337,11 +336,20 @@ class Yeekit_EL_DY_Action
                 break;
             case 'database':
                 global $wpdb;
-                if (! empty($key) && is_array($key) && ! empty($key['table']) && ! empty($key['column'])) {
+                if (!empty($key) && is_array($key) && !empty($key['table']) && !empty($key['column'])) {
                     $table  = preg_replace('/[^a-zA-Z0-9_]/', '', $key['table']);
                     $column = preg_replace('/[^a-zA-Z0-9_]/', '', $key['column']);
-                    $results = $wpdb->get_col("SELECT DISTINCT {$column} FROM {$table}");
-                    if ($results) {
+                    $cache_key   = md5($table . '_' . $column);
+                    $cache_group = 'yee_addons_db';
+                    $results = wp_cache_get($cache_key, $cache_group);
+                    if (false === $results) {
+                        $results = $wpdb->get_col("SELECT DISTINCT {$column} FROM {$table}"); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDB.UnescapedDBParameter
+                        if (!is_array($results)) {
+                            $results = array();
+                        }
+                        wp_cache_set($cache_key, $results, $cache_group, 3600);
+                    }
+                    if (!empty($results)) {
                         $value = $results;
                         if ($array) {
                             $value = implode("\n", $results);

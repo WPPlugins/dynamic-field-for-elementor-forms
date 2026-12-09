@@ -1,12 +1,14 @@
 <?php
+
 /**
- * Plugin Name: Dynamic Field for Elementor Forms
+ * Plugin Name: Dynamic Field for Elementor Forms - Populate Anything
  * Description: Pull data from URL Query Parameter, posts, users, terms, Database, CSV, or custom sources and display them directly inside your forms.
- * Version: 2.0.3
+ * Version: 2.0.4
  * Requires Plugins: elementor
  * Author: add-ons.org
  * Author URI: https://add-ons.org/
- * Author: add-ons.org
+ * Elementor tested up to: 4.0
+ * Elementor Pro tested up to: 4.0
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
